@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8edbe6">
+<title>Prévia de site para pet shop</title>
+<meta name="description" content="Dê banho no caramelo com o dedo, veja o preço e marque o banho. Prévia criada por Daniel Moulaz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--agua:#8edbe6;--agua2:#5fc3d4;--tinta:#10243e;--pato:#ffc933;--lingua:#ff7a66;--espuma:#fff;--fundo:#0f4c6b}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.5 Onest,system-ui,sans-serif;color:var(--tinta);background:var(--espuma);overflow-x:hidden}
+h1,h2,.disp{font-family:"Bagel Fat One",Onest,sans-serif;font-weight:400;line-height:.98;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+.w{max-width:1120px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px;border-radius:8px}
+.previa{background:var(--tinta);color:#fff;font-size:13.5px;line-height:1.4;padding:9px 20px;text-align:center}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;border:0;border-radius:18px;background:var(--pato);color:var(--tinta);font-weight:800;font-size:18px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #d99b00;transition:transform .12s,box-shadow .12s}
+.bt:hover{transform:translateY(-2px);box-shadow:0 7px 0 #d99b00}.bt:active{transform:translateY(4px);box-shadow:0 1px 0 #d99b00}
+
+/* banho */
+.banho{background:var(--agua);position:relative;overflow:hidden}
+.banho .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:12px;min-height:min(780px,calc(100svh - 38px));padding-top:28px}
+.nome{font-family:"Bagel Fat One",sans-serif;font-size:24px;position:absolute;top:24px}
+.fala{align-self:center;padding:64px 0 90px}
+h1{font-size:clamp(46px,7.4vw,96px);letter-spacing:-.015em}
+.fala p{font-size:20px;margin:20px 0 26px;max-width:32ch}
+.palco{position:relative;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
+.palco svg{display:block;width:100%;height:auto;overflow:visible}
+.palco.fim{touch-action:auto;cursor:auto}
+#esponja{pointer-events:none;transition:opacity .2s}
+.medidor{display:flex;align-items:center;gap:14px;font-weight:800;margin-bottom:22px}
+.trilho{flex:1;max-width:260px;height:18px;border-radius:9px;background:#fff8;overflow:hidden}
+.trilho i{display:block;height:100%;width:100%;background:#7a5232;border-radius:9px;transform-origin:left;transition:transform .2s}
+.link{background:none;border:0;padding:12px 0;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.acoes{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.onda{display:block;width:100%;height:70px;margin-bottom:-1px;position:absolute;bottom:0;left:0;pointer-events:none}
+.bolha{transform-box:fill-box;transform-origin:center;animation:pop .35s ease-out both}
+@keyframes pop{from{transform:scale(0)}}
+#orelhas,#cabeca{transform-box:view-box}
+.sacode #cabeca{transform-origin:300px 300px;animation:sac .11s 12 alternate ease-in-out}
+@keyframes sac{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+#pinga circle{opacity:0}.sacode #pinga circle{animation:voa .9s ease-out both}
+@keyframes voa{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--x),var(--y))}}
+.palpebra{transform-box:fill-box;transform-origin:top;transform:scaleY(0);animation:pisca 5s infinite}
+@keyframes pisca{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+#subida{animation:sobe .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes sobe{from{transform:translateY(190px)}}
+
+/* tamanho */
+.tam{padding:84px 0 96px}
+h2{font-size:clamp(36px,5.6vw,68px)}
+.regua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:34px}
+.chao{height:380px;display:flex;align-items:flex-end;justify-content:center;gap:26px;border-bottom:6px solid var(--tinta)}
+.chao .c{width:330px;transform-origin:bottom center;flex:none;margin-inline:-40px}
+.chao .balde{width:74px;flex:none}
+.peso{font-family:"Bagel Fat One",sans-serif;font-size:clamp(60px,9vw,108px);line-height:.9}
+.peso small{font-size:.38em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;margin:14px 0 10px}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:var(--agua)}
+input[type=range]::-moz-range-track{height:14px;border-radius:7px;background:var(--agua)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-15px;border-radius:50%;background:var(--pato);border:5px solid var(--tinta)}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--pato);border:5px solid var(--tinta)}
+.precos{list-style:none;padding:0}
+.precos li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:2px solid #d5e6ea;font-size:19px}
+.precos b{font-weight:800;white-space:nowrap}
+
+/* medalha */
+.marca{background:var(--fundo);color:#fff;padding:92px 0 100px}
+.marca .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.medalha{width:100%;max-width:420px;justify-self:center;display:block}
+#pend{transform-origin:210px 70px;animation:pend 3.6s ease-in-out infinite alternate}
+@keyframes pend{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+label{display:block;font-weight:800;margin:26px 0 8px}
+input[type=text]{width:100%;max-width:380px;min-height:56px;border:0;border-radius:16px;padding:12px 18px;font-size:20px;background:#fff;color:var(--tinta)}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.ops button{min-height:50px;padding:8px 18px;border-radius:16px;border:2px solid #7fc1d6;background:none;color:#fff;font-weight:600;cursor:pointer}
+.ops button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--tinta);font-weight:800}
+.marca :focus-visible,.fim :focus-visible{outline-color:var(--pato)}
+.zap{margin:28px 0 22px;background:#d9fdd3;color:#10243e;border-radius:18px 18px 4px 18px;padding:14px 18px;max-width:440px}
+#aviso{margin-top:16px;min-height:1.5em}
+
+.visita{padding:80px 0}
+.visita .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.visita p{font-size:20px;margin-top:16px}
+.estado{font-weight:800}
+.horas{width:100%;border-collapse:collapse;font-size:18px}.horas td{padding:13px 0;border-bottom:2px solid #d5e6ea}.horas td+td{text-align:right;font-weight:800}
+.fecho{background:var(--pato);padding:64px 0}
+.fecho p{font-size:20px;max-width:46ch;margin:16px 0 26px}
+.fecho .bt{background:var(--tinta);color:#fff;box-shadow:0 5px 0 #000}.fecho .bt:hover{box-shadow:0 7px 0 #000}
+@media(max-width:800px){
+ .banho .w{grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-top:20px}
+ .nome{position:static;font-size:21px}.fala{padding:18px 0 0;align-self:start}
+ h1{font-size:clamp(42px,12.6vw,64px)}.fala p{font-size:18px;margin:12px 0 14px}.medidor{margin-bottom:8px}
+ .palco{margin:0 -10px 14px}.onda{height:30px}h1{margin-top:12px}
+ .regua,.marca .w,.visita .w{grid-template-columns:minmax(0,1fr);gap:28px}
+ .chao{height:300px}.chao .c{width:260px}.chao .balde{width:58px}
+ .tam{padding:58px 0 64px}.marca{padding:60px 0 70px}.medalha{max-width:290px;order:-1}.visita{padding:58px 0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<p class="previa">Prévia não oficial, criada por Daniel Moulaz<span id="para"></span>. Preços, horários e endereço são de exemplo.</p>
+
+<header class="banho">
+<div class="w">
+ <div class="fala">
+  <span class="nome" data-nome>Pet Caramelo</span>
+  <h1 id="tit">Dá um banho nele.</h1>
+  <p id="sub">O caramelo rolou na lama. Passe o dedo ou o mouse em cima dele até ficar limpo.</p>
+  <div class="medidor"><span id="rot">Sujeira</span><span class="trilho"><i id="barra"></i></span></div>
+  <div class="acoes"><a class="bt" id="cta" href="#tamanho" hidden>Agora o meu</a><button class="link" id="auto">Dar banho por mim</button></div>
+ </div>
+ <div class="palco" id="palco">
+ <svg viewBox="0 0 600 590" role="img" aria-label="Cachorro caramelo sujo de lama dentro de uma banheira">
+  <defs>
+   <g id="caoCorpo">
+    <path d="M176 470C168 366 214 290 300 290s132 76 124 180z" fill="#cf8a48"/>
+    <path d="M250 470c-10-70 8-130 50-130s60 60 50 130z" fill="#f8e2c2"/>
+   </g>
+   <g id="orelhaE"><path d="M206 112c-46-16-88 20-98 84-8 48 10 84 40 78 34-8 46-56 62-94z" fill="#a4632b"/><path d="M190 134c-30 2-52 34-56 74-2 24 6 40 18 36 20-8 30-44 44-74z" fill="#8a4f20"/></g>
+   <path id="cranio" d="M300 74c74 0 124 46 126 114 1 34-10 58-24 78-20 30-60 46-102 46s-82-16-102-46c-14-20-25-44-24-78 2-68 52-114 126-114z"/>
+   <clipPath id="recorte"><path d="M176 470C168 366 214 290 300 290s132 76 124 180z"/><use href="#cranio"/><path d="M206 112c-46-16-88 20-98 84-8 48 10 84 40 78 34-8 46-56 62-94z"/><path d="M394 112c46-16 88 20 98 84 8 48-10 84-40 78-34-8-46-56-62-94z"/></clipPath>
+   <mask id="limpo" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="590"><rect width="600" height="590" fill="#fff"/><path id="rastro" d="" fill="none" stroke="#000" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/></mask>
+   <clipPath id="acima"><path d="M-200-300H800V424H-200z"/></clipPath>
+  </defs>
+  <g fill="#fff" opacity=".55"><circle cx="70" cy="120" r="15"/><circle cx="104" cy="70" r="8"/><circle cx="534" cy="96" r="20"/><circle cx="500" cy="48" r="9"/><circle cx="560" cy="180" r="9"/></g>
+  <g clip-path="url(#acima)"><g id="subida">
+   <use href="#caoCorpo"/>
+   <g id="cabeca">
+    <use href="#orelhaE"/><use href="#orelhaE" transform="matrix(-1 0 0 1 600 0)"/>
+    <use href="#cranio" fill="#d9964f"/>
+    <path d="M300 74c14 0 22 30 24 66 2 30 8 48 26 62 34 12 46 36 40 62-8 32-46 46-90 46s-82-14-90-46c-6-26 6-50 40-62 18-14 24-32 26-62 2-36 10-66 24-66z" fill="#f8e2c2"/>
+    <path d="M222 140q22-16 44-4M334 136q22-12 44 4" fill="none" stroke="#a4632b" stroke-width="8" stroke-linecap="round"/>
+    <g id="olhos"><circle cx="244" cy="180" r="20" fill="#1a1a22"/><circle cx="356" cy="180" r="20" fill="#1a1a22"/><g id="brilho" fill="#fff"><circle cx="251" cy="172" r="7"/><circle cx="363" cy="172" r="7"/><circle cx="238" cy="187" r="3"/><circle cx="350" cy="187" r="3"/></g></g>
+    <g fill="#d9964f"><rect class="palpebra" x="221" y="157" width="46" height="46" rx="20"/><rect class="palpebra" x="333" y="157" width="46" height="46" rx="20"/></g>
+    <path d="M268 214c0-14 14-19 32-19s32 5 32 19c0 16-20 28-32 28s-32-12-32-28z" fill="#1a1a22"/><path d="M282 206q16-8 30-2" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+    <g id="triste"><path d="M300 242v14m-30 20q30-24 60 0" fill="none" stroke="#1a1a22" stroke-width="6" stroke-linecap="round"/></g>
+    <g id="feliz" hidden><path d="M252 256q48 18 96 0c0 30-20 48-48 48s-48-18-48-48z" fill="#5b1f24"/><path d="M276 283c0-12 48-12 48 0v32c0 34-48 34-48 0z" fill="#ff7a66"/><path d="M300 284v32" stroke="#e05a4b" stroke-width="4" stroke-linecap="round"/><path d="M300 242v18" stroke="#1a1a22" stroke-width="6" stroke-linecap="round"/></g>
+   </g>
+   <path d="M196 322q104 52 208 0l6 26q-110 56-220 0z" fill="#ff7a66"/><circle cx="300" cy="374" r="21" fill="#ffc933" stroke="#d99b00" stroke-width="4"/>
+   <g id="sujo" mask="url(#limpo)"><g clip-path="url(#recorte)" fill="#6f4a2d">
+    <path d="M170 92c34-44 98-30 122-8 20 20-8 34-14 56-8 26-50 12-68 30-22 22-52-6-50-30 1-18-2-32 10-48z"/>
+    <path d="M356 82c36-12 78 26 82 70 4 30-22 24-38 44-14 18-40 8-40-14 0-24-28-28-30-52-2-22 8-42 26-48z"/>
+    <path d="M196 236c26-14 54 2 56 26 2 26 26 28 18 48-10 26-64 14-80-12-14-24-14-50 6-62z"/><path d="M372 226c28-6 56 16 50 46-6 32-50 50-72 34-20-16 4-30 2-48-2-16 6-29 20-32z"/>
+    <path d="M100 170c26-10 48 10 44 38-4 30 18 40 4 62-14 20-52 8-54-28-2-26-14-64 6-72z"/><path d="M470 150c26 4 36 50 28 84-6 28-38 50-52 32-12-16 8-34 2-56-6-26-2-64 22-60z"/>
+    <path d="M170 350c40-22 80 4 82 40 2 30 24 40 10 80h-100c-8-50-24-104 8-120z"/><path d="M362 340c40-10 74 24 72 70l-6 60h-86c-14-34 14-46 6-74-6-24-4-52 14-56z"/>
+    <g fill="#8b6240"><circle cx="230" cy="112" r="13"/><circle cx="396" cy="126" r="11"/><circle cx="222" cy="274" r="9"/><circle cx="400" cy="262" r="10"/><circle cx="214" cy="396" r="14"/><circle cx="392" cy="398" r="12"/><circle cx="122" cy="214" r="8"/><circle cx="474" cy="196" r="9"/></g>
+   </g></g>
+   <g id="espuma" fill="#fff"></g>
+   <g id="chapeu" fill="#fff" hidden><circle cx="256" cy="82" r="30"/><circle cx="300" cy="60" r="40"/><circle cx="346" cy="80" r="32"/><circle cx="322" cy="92" r="26"/><circle cx="276" cy="96" r="24"/><circle cx="312" cy="22" r="18"/></g>
+  </g></g>
+  <g id="pinga" fill="#fff"></g>
+  <g>
+   <path d="M118 520l-14 44q-4 16 14 16t22-18l10-42zM482 520l14 44q4 16-14 16t-22-18l-10-42z" fill="#e0a800"/>
+   <path d="M64 420h472c0 78-50 124-118 124H182C114 544 64 498 64 420z" fill="#fff"/><path d="M438 420h98c0 78-50 124-118 124h-60c56-14 82-62 80-124z" fill="#dff3f6"/>
+   <rect x="42" y="402" width="516" height="34" rx="17" fill="#10243e"/>
+   <g fill="#fff"><circle cx="112" cy="396" r="24"/><circle cx="148" cy="384" r="29"/><circle cx="184" cy="396" r="22"/><circle cx="424" cy="394" r="25"/><circle cx="460" cy="382" r="30"/><circle cx="498" cy="396" r="22"/><circle cx="216" cy="402" r="14"/><circle cx="392" cy="402" r="15"/></g>
+   <path d="M226 392c0-20 48-20 48 0v26c0 22-48 22-48 0zM326 392c0-20 48-20 48 0v26c0 22-48 22-48 0z" fill="#d9964f"/><path d="M242 416v12m16-12v12m84-12v12m16-12v12" stroke="#a4632b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="esponja" transform="translate(500 300)"><rect x="-44" y="-28" width="88" height="56" rx="16" fill="#ffc933"/><rect x="-44" y="8" width="88" height="22" rx="11" fill="#5fc3d4"/><g fill="#e0a800"><circle cx="-22" cy="-10" r="6"/><circle cx="4" cy="-14" r="4"/><circle cx="22" cy="-6" r="7"/><circle cx="-4" cy="0" r="3"/></g></g>
+ </svg></div>
+</div>
+<svg class="onda" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70V44q50-40 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V70z" fill="#fff"/></svg>
+</header>
+<main>
+<section class="tam" id="tamanho"><div class="w">
+ <h2>Qual o tamanho do seu?</h2>
+ <div class="regua">
+  <div class="chao" aria-hidden="true">
+   <svg class="balde" viewBox="0 0 80 90"><path d="M8 24h64l-8 60q-1 6-7 6H23q-6 0-7-6z" fill="#5fc3d4"/><rect x="2" y="16" width="76" height="14" rx="7" fill="#10243e"/><path d="M14 18Q40-14 66 18" fill="none" stroke="#10243e" stroke-width="5"/></svg>
+   <svg class="c" id="caoTam" viewBox="90 60 420 420"><use href="#caoCorpo"/><use href="#orelhaE"/><use href="#orelhaE" transform="matrix(-1 0 0 1 600 0)"/><use href="#cranio" fill="#d9964f"/><path d="M300 74c14 0 22 30 24 66 2 30 8 48 26 62 34 12 46 36 40 62-8 32-46 46-90 46s-82-14-90-46c-6-26 6-50 40-62 18-14 24-32 26-62 2-36 10-66 24-66z" fill="#f8e2c2"/><circle cx="244" cy="180" r="20" fill="#1a1a22"/><circle cx="356" cy="180" r="20" fill="#1a1a22"/><g fill="#fff"><circle cx="251" cy="172" r="7"/><circle cx="363" cy="172" r="7"/></g><path d="M268 214c0-14 14-19 32-19s32 5 32 19c0 16-20 28-32 28s-32-12-32-28z" fill="#1a1a22"/><path d="M196 322q104 52 208 0l6 26q-110 56-220 0z" fill="#ff7a66"/><circle cx="300" cy="374" r="21" fill="#ffc933" stroke="#d99b00" stroke-width="4"/><path d="M252 256q48 18 96 0c0 30-20 48-48 48s-48-18-48-48z" fill="#5b1f24"/><path d="M276 283c0-12 48-12 48 0v32c0 34-48 34-48 0z" fill="#ff7a66"/><path d="M206 452c0-22 66-22 66 0v28h-66zM328 452c0-22 66-22 66 0v28h-66z" fill="#d9964f"/></svg>
+  </div>
+  <div>
+   <p class="peso"><span id="kg">8</span> <small>kg</small></p>
+   <input type="range" id="pesoIn" min="2" max="50" value="8" aria-label="Peso do cachorro em quilos">
+   <ul class="precos" aria-live="polite"><li><span>Banho</span><b id="p1"></b></li><li><span>Banho e tosa</span><b id="p2"></b></li><li><span>Fica pronto em</span><b id="p3"></b></li></ul>
+  </div>
+ </div></div></section>
+
+<section class="marca" id="marcar"><div class="w">
+ <svg class="medalha" viewBox="0 0 420 440" role="img" aria-label="Medalha de coleira com o nome do pet">
+  <path d="M-10 40Q210 110 430 40v44Q210 154-10 84z" fill="#ff7a66"/><path d="M-10 52Q210 122 430 52" fill="none" stroke="#ffb3a6" stroke-width="3" stroke-dasharray="12 9"/>
+  <g id="pend"><circle cx="210" cy="126" r="20" fill="none" stroke="#dfe7ea" stroke-width="9"/><circle cx="210" cy="282" r="146" fill="#d99b00"/><circle cx="210" cy="276" r="146" fill="#ffc933"/><circle cx="210" cy="276" r="126" fill="none" stroke="#d99b00" stroke-width="4"/><circle cx="210" cy="160" r="9" fill="#0f4c6b"/>
+  <text id="grav" x="210" y="292" text-anchor="middle" font-family="Bagel Fat One" font-size="66" fill="#10243e">Caramelo</text><text id="grav2" x="210" y="334" text-anchor="middle" font-family="Onest" font-weight="800" font-size="21" fill="#10243e">sábado, 9h</text></g>
+ </svg>
+ <div><h2>Grave o nome e escolha a hora.</h2>
+  <label for="pet">Nome do pet</label><input type="text" id="pet" maxlength="12" placeholder="Caramelo" autocomplete="off">
+  <label id="ld">Dia</label><div class="ops" role="group" aria-labelledby="ld" data-g="dia"><button aria-pressed="false">sexta</button><button aria-pressed="true">sábado</button><button aria-pressed="false">segunda</button></div>
+  <label id="lh">Hora</label><div class="ops" role="group" aria-labelledby="lh" data-g="hora"><button aria-pressed="true">9h</button><button aria-pressed="false">11h</button><button aria-pressed="false">14h</button><button aria-pressed="false">16h</button></div>
+  <p class="zap" id="zap"></p>
+  <button class="bt" id="env">Marcar pelo WhatsApp</button><p id="aviso" role="status"></p>
+ </div></div></section>
+
+<section class="visita"><div class="w"><div><h2>Traz ele aqui.</h2><p>Av. Exemplo, 100, Centro<br>João Monlevade, MG</p><p class="estado" id="estado"></p></div>
+<table class="horas"><tr><td>Segunda a sexta</td><td>8h às 18h</td></tr><tr><td>Sábado</td><td>8h às 13h</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table></div></section>
+</main>
+<footer class="fecho"><div class="w"><h2 id="fim">Esse site pode ser seu.</h2><p>Com as suas fotos, os seus preços e o seu WhatsApp. Você só paga depois de ver pronto.</p><a class="bt" id="eu" href="https://wa.me/5531971430575">Falar com o Daniel</a></div></footer>
+<script>
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const LOJAS={'casinha':'Casinha do Cão e Gato','pegada-vet':'Pegada Vet','sao-chico':'São Chico Pet Place','beleza-de-pet':'Beleza de Pet','vital':'Vital Petshop','villa-pet':'Villa Pet','celeiro':'Casa Celeiro de Minas','filhos-de-chico':'Filhos de Chico Pet'};
+const loja=LOJAS[new URLSearchParams(location.search).get('loja')];
+if(loja){$('[data-nome]').textContent=loja;document.title='Prévia para '+loja;$('#para').textContent=' para '+loja}
+if(matchMedia('(pointer:coarse)').matches)$('#sub').textContent='O caramelo rolou na lama. Passe o dedo em cima dele até ficar limpo.';
+$('#eu').href+='?text='+encodeURIComponent('Oi, Daniel! Vi a prévia do site'+(loja?' da '+loja:'')+' e quero saber mais.');
+
+// banho: a máscara apaga a lama por onde a esponja passa
+const palco=$('#palco'),svg=palco.querySelector('svg'),rastro=$('#rastro'),esp=$('#espuma'),R=38;
+const corpo=[...document.querySelectorAll('#recorte path')],cr=$('#cranio');
+let pontos=[],d='',ult=null,fim=false,nb=0;
+const pt=svg.createSVGPoint();
+for(let x=100;x<=500;x+=20)for(let y=80;y<=410;y+=20){pt.x=x;pt.y=y;if([...corpo,cr].some(p=>p.isPointInFill(pt)))pontos.push([x,y])}
+const total=pontos.length;
+function bolha(x,y){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x+(Math.random()-.5)*46);c.setAttribute('cy',y+(Math.random()-.5)*46);c.setAttribute('r',7+Math.random()*17);c.setAttribute('class','bolha');esp.append(c);if(++nb>70)esp.firstChild.remove()}
+function esfrega(x,y){
+ $('#esponja').setAttribute('transform',`translate(${x} ${y})`);
+ $('#brilho').setAttribute('transform',`translate(${(x-300)/70} ${(y-180)/70})`);
+ if(fim)return;
+ if(ult&&Math.hypot(x-ult[0],y-ult[1])<9)return;
+ d+=(ult?'L':'M')+x.toFixed()+' '+y.toFixed()+(ult?'':'l.1 0');rastro.setAttribute('d',d);
+ const a=ult||[x,y],n=pontos.length;
+ pontos=pontos.filter(p=>{const vx=x-a[0],vy=y-a[1],l=vx*vx+vy*vy||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*vx+(p[1]-a[1])*vy)/l));return Math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vy)>R});
+ if(pontos.length<n)bolha(x,y);
+ ult=[x,y];const s=Math.max(0,(pontos.length/total-.06)/.94);$('#barra').style.transform=`scaleX(${s})`;
+ if(s<=0)pronto();
+}
+function pos(e){const m=svg.getScreenCTM().inverse();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(m);return[q.x,q.y]}
+palco.addEventListener('pointerdown',e=>{if(!fim){ult=null;palco.setPointerCapture(e.pointerId)}esfrega(...pos(e))});
+palco.addEventListener('pointermove',e=>{for(const c of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])esfrega(...pos(c))});
+palco.addEventListener('pointerleave',()=>{ult=null});
+for(let i=0;i<22;i++){const c=document.createElementNS(NS,'circle'),a=Math.PI*(1+i/21);c.setAttribute('cx',300+Math.cos(a)*120);c.setAttribute('cy',200+Math.sin(a)*110);c.setAttribute('r',5+i%4*3);c.style.setProperty('--x',Math.cos(a)*230+'px');c.style.setProperty('--y',Math.sin(a)*170+60+'px');c.style.animationDelay=i%6*.12+'s';$('#pinga').append(c)}
+function pronto(){fim=true;$('#sujo').remove();esp.replaceChildren();$('#esponja').style.opacity=0;$('#triste').remove();$('#feliz').removeAttribute('hidden');
+ svg.setAttribute('aria-label','Cachorro caramelo limpo e feliz na banheira');palco.classList.add('fim','sacode');setTimeout(()=>{palco.classList.remove('sacode');$('#chapeu').removeAttribute('hidden')},1500);
+ $('#tit').textContent='Cheiroso!';$('#sub').textContent='Aqui o seu sai assim também, e a gente avisa no WhatsApp quando estiver pronto.';$('.medidor').hidden=true;$('.medidor').style.display='none';$('#auto').hidden=true;$('#cta').hidden=false}
+let auto=0;$('#auto').onclick=()=>{if(auto)return;const c=[];for(let y=90,k=0;y<=410;y+=52,k++)for(let i=0;i<=20;i++)c.push([100+(k%2?20-i:i)*20,y]);ult=null;auto=setInterval(()=>{const p=c.shift();if(!p||fim){clearInterval(auto);if(!fim)pronto();return}esfrega(...p)},16)};
+
+// tamanho e preço
+function tam(){const k=+$('#pesoIn').value,b=Math.round((35+k*1.5)/5)*5,t=Math.round((60+k*2.2)/5)*5;$('#kg').textContent=k;$('#p1').textContent='R$ '+b;$('#p2').textContent='R$ '+t;$('#p3').textContent=k<12?'1 hora':k<28?'1h30':'2 horas';$('#caoTam').style.transform=`scale(${.3+.7*Math.sqrt((k-2)/48)})`;return b}
+$('#pesoIn').oninput=()=>{tam();msg()};
+
+// medalha e mensagem
+const esc={dia:'sábado',hora:'9h'};
+function msg(){const n=$('#pet').value.trim()||'Caramelo',g=$('#grav');g.textContent=n;g.setAttribute('font-size',Math.min(72,Math.round(400/Math.max(n.length,4))));$('#grav2').textContent=esc.dia+', '+esc.hora;$('#zap').textContent=`Oi! Quero marcar banho para ${n} (${$('#pesoIn').value} kg), ${esc.dia} às ${esc.hora}. Tem vaga?`;$('#aviso').textContent=''}
+$('#pet').oninput=msg;
+document.querySelectorAll('.ops').forEach(o=>o.onclick=e=>{const b=e.target.closest('button');if(!b)return;o.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));esc[o.dataset.g]=b.textContent;msg()});
+$('#env').onclick=()=>$('#aviso').textContent='No site de verdade, esta mensagem chega direto no seu WhatsApp.';
+tam();msg();
+const a=new Date(),h=a.getHours()+a.getMinutes()/60,w=a.getDay(),ab=w>0&&h>=8&&h<(w==6?13:18);$('#estado').textContent=ab?'Aberto agora':'Fechado agora';
+</script>
+</body></html>
