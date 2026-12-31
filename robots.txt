@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /index.txt
-Disallow: /en/index.txt
+Disallow: /*index.txt$
 
 Sitemap: https://moulaz.dev/sitemap.xml
