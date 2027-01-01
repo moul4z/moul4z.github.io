@@ -275,7 +275,7 @@ input[type=text]{width:100%;max-width:380px;min-height:56px;border:0;border-radi
   <button class="bt" id="env">Marcar pelo WhatsApp</button><p id="aviso" role="status"></p>
  </div></div></section>
 
-<section class="visita"><div class="w"><div><h2>Traz ele aqui.</h2><p>Av. Exemplo, 100, Centro<br>João Monlevade, MG</p><p class="estado" id="estado"></p></div>
+<section class="visita"><div class="w"><div><h2>Traz ele aqui.</h2><p>Av. Exemplo, 100, Centro<br>Sua cidade</p><p class="estado" id="estado"></p></div>
 <table class="horas"><tr><td>Segunda a sexta</td><td>8h às 18h</td></tr><tr><td>Sábado</td><td>8h às 13h</td></tr><tr><td>Domingo</td><td>Fechado</td></tr></table></div><div class="w"><div class="parapeito"><p>Gato também toma banho aqui. Esse ainda está decidindo.</p>
 <button class="gato" id="gato" aria-label="Cutucar o gato"><svg viewBox="0 0 400 300">
  <g id="rabo"><path d="M322 292c60 4 74-40 52-84-10-20-34-14-26 6 12 30 4 46-34 46z" fill="#232a38"/></g>
@@ -293,16 +293,13 @@ input[type=text]{width:100%;max-width:380px;min-height:56px;border:0;border-radi
  <g id="pata"><path d="M218 246c-26-6-56 6-66 30-8 22 8 26 24 24 20 0 44-4 54-20z" fill="#232a38"/><path d="M152 276c-8 22 8 26 24 24 8 0 12-2 12-10-2-16-22-22-36-14z" fill="#fff"/></g>
 </svg></button></div></div></section>
 </main>
-<footer class="fecho"><div class="w"><div><h2 id="fim">Esse site pode ser seu.</h2><p>Escreve o nome da sua loja e escolhe uma cor. O resto eu faço do zero, com as suas fotos, os seus serviços e o seu WhatsApp.</p>
+<footer class="fecho"><div class="w"><div><h2 id="fim">Esse site pode ser seu.</h2><p>Escreva o nome da loja e escolha uma cor. Desenvolvo o restante com as suas fotos, os seus serviços e o seu WhatsApp.</p>
 <label for="lojaIn">Nome da loja</label><input type="text" id="lojaIn" maxlength="28" placeholder="Pet Caramelo" autocomplete="off">
 <label id="lc">Cor</label><div class="cores" role="group" aria-labelledby="lc"></div>
 <a class="bt" id="eu" href="https://wa.me/5531997584162">Quero o meu</a></div>
 <div class="fone" aria-hidden="true"><div class="tela"><span class="nm" data-nome>Pet Caramelo</span><span class="fr">Dá um banho nele.</span><span class="mb">Agora o meu</span><svg viewBox="30 50 540 520"><use href="#caoFeliz"/><use href="#tub"/></svg></div></div></div></footer>
 <script>
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
-const LOJAS={'casinha':'Casinha do Cão e Gato','pegada-vet':'Pegada Vet','sao-chico':'São Chico Pet Place','beleza-de-pet':'Beleza de Pet','vital':'Vital Petshop','villa-pet':'Villa Pet','celeiro':'Casa Celeiro de Minas','filhos-de-chico':'Filhos de Chico Pet'};
-const loja=LOJAS[new URLSearchParams(location.search).get('loja')];
-if(loja){document.title='Exemplo para '+loja;$('#para').textContent=' para '+loja}
 if(matchMedia('(pointer:coarse)').matches)$('#sub').textContent='O caramelo rolou na lama. Passe o dedo em cima dele até ficar limpo.';
 
 // banho: a máscara apaga a lama por onde a esponja passa
@@ -376,7 +373,7 @@ gato.onclick=()=>{if(ocup)return;ocup=1;gato.classList.remove('volta');gato.clas
 
 // monte o seu: nome e cor mudam o site inteiro
 const CORES={azul:['#8edbe6','#5fc3d4','#0f4c6b','#ff7a66'],rosa:['#ffbdd6','#f58db4','#8a1f4f','#6f5bd8'],verde:['#aee3a4','#74c47a','#17573a','#ff7a66'],roxo:['#cfc0ff','#a68ff2','#3d2a86','#ff8a5c'],vermelho:['#ffbfb3','#f58877','#8f2a22','#2f7fd6']};
-let cor='';const nomeIn=$('#lojaIn');if(loja)nomeIn.value=loja;
+let cor='';const nomeIn=$('#lojaIn');
 function marca(){const n=nomeIn.value.trim()||'Pet Caramelo';document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=n);$('#eu').href='https://wa.me/5531997584162?text='+encodeURIComponent('Oi, Daniel! Vi o exemplo e quero um site'+(nomeIn.value.trim()?' para '+n:' para a minha loja')+(cor?', na cor '+cor:'')+'.')}
 for(const [k,c] of Object.entries(CORES)){const b=document.createElement('button');b.style.background=c[0];b.setAttribute('aria-label',k);b.setAttribute('aria-pressed',k=='azul');b.onclick=()=>{cor=k;['--agua','--agua2','--fundo','--coleira'].forEach((v,i)=>document.documentElement.style.setProperty(v,c[i]));$('meta[name=theme-color]').content=c[0];$('.cores').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));marca()};$('.cores').append(b)}
 nomeIn.oninput=marca;marca();
